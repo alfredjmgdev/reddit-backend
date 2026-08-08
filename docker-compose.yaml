@@ -1,0 +1,15 @@
+version: "3.8"
+networks:
+  default:
+    name: dev
+    external: true
+services:
+  reddit-backend:
+    image: alfredjmgdev/reddit-backend:latest
+    container_name: reddit-backend
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
